@@ -2,6 +2,7 @@ Welcome to migration guide for 3.0
 
 This is a major update for the package, and these are the changes:
 
+
 ## Data: BarItem and BubbleItem deprecated
 
 - Deprecated: BarItem, BubbleItem: `ChartData([[3,4,5,3,5].map((e) => BarValue<void>(e.toDouble())).toList()])`
@@ -9,20 +10,19 @@ This is a major update for the package, and these are the changes:
 
 The BarItem and BubbleItem didn't exactly used to draw bar or bubble. They were just setting the item min and max height. It was confusing since you could use `BubbleChart` and `BarItem`. So now we just force using the `ChartItem(max, {min, value})`.
 
+
+
 ## Data: `multiItemStack` renamed and moved to StackStrategy
+
+- Use `stackMultipleValues` in DefaultDataStrategy: `DefaultDataStrategy(stackMultipleValues: true))`
 
 The `multiItemStack` was property of `ItemOptions` but now it's moved to strategy. Reason is that behaviour is very connected with the strategy and with this we can prevent cases where specific options don't make sense. We also renamed it to `stackMultipleValues`.
 
-So, from now on:
 
-```dart
-ChartData(_data, dataStrategy: DefaultDataStrategy(stackMultipleValues: true))
-``` 
 
 ## Options: Complete overhaul
 
-The options had some configurability with a `colorForKey` or `colorForValue` builders, which gave you option to change a color for specific list or for the value of the list.
-But, what if you wanted to change e.g. gradient, radius or any other propery? They didn't have these `forKey` or `forValue` builders. So from now on the main and **required** parameter is `itemBuilder`. It receives `ItemBuilderData` with `ChartItem`, `itemKey` and `listKey` so you can build completely different items.
+- Use new builder parameter:
 
 ```dart
 BarItemOptions(
@@ -37,9 +37,16 @@ BarItemOptions(
 )
 ```
 
+The options had some configurability with a `colorForKey` or `colorForValue` builders, which gave you option to change a color for specific list or for the value of the list.
+But, what if you wanted to change e.g. gradient, radius or any other propery? They didn't have these `forKey` or `forValue` builders. So from now on the main and **required** parameter is `itemBuilder`. It receives `ItemBuilderData` with `ChartItem`, `itemKey` and `listKey` so you can build completely different items.
+
 The biggest "new" here is the introduction of WidgetItemOptions which works with a same builder, but you can return any kind of Widget.
 
+
+
 ## Decorations: Massive deprecations
+
+- Use new WidgetDecoration
 
 Similar to the `WidgetItemOptions`, we introduced the `WidgetDecoration` which allows you to return any kind of Widget for decoration. With this change, we will deprecate some of the more "niche" decoration since they are not completely customizable and they can all be reimplemented as `WidgetDecoration`: TargetLineDecoration, TargetLineTextDecoration, TargetAreaDecoration, BorderDecoration, SelectedItemDecoration, ValueDecoration.
 
