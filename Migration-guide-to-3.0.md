@@ -3,7 +3,7 @@ Welcome to migration guide for 3.0
 This is a major update for the package, and these are the changes:
 
 
-## Data: BarItem and BubbleItem deprecated
+### Data: BarItem and BubbleItem deprecated
 
 - Deprecated: BarItem, BubbleItem: `ChartData([[3,4,5,3,5].map((e) => BarValue<void>(e.toDouble())).toList()])`
 - Use: ChartItem:`ChartData([[3,4,5,3,5].map((e) => ChartItem<void>(e.toDouble())).toList()])`
@@ -12,7 +12,7 @@ The BarItem and BubbleItem didn't exactly used to draw bar or bubble. They were 
 
 
 
-## Data: `multiItemStack` renamed and moved to StackStrategy
+### Data: `multiItemStack` renamed and moved to StackStrategy
 
 - Use `stackMultipleValues` in DefaultDataStrategy: `DefaultDataStrategy(stackMultipleValues: true))`
 
@@ -20,7 +20,7 @@ The `multiItemStack` was property of `ItemOptions` but now it's moved to strateg
 
 
 
-## Options: Complete overhaul
+### Options: Complete overhaul
 
 - Use new builder parameter:
 
@@ -44,7 +44,7 @@ The biggest "new" here is the introduction of WidgetItemOptions which works with
 
 
 
-## Decorations: Massive deprecations
+### Decorations: Massive deprecations
 
 - Use new WidgetDecoration
 
