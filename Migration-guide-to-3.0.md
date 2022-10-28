@@ -8,7 +8,7 @@ This is a major update for the package, and these are the changes:
 - Deprecated: BarItem, BubbleItem: `ChartData([[3,4,5,3,5].map((e) => BarValue<void>(e.toDouble())).toList()])`
 - Use: ChartItem:`ChartData([[3,4,5,3,5].map((e) => ChartItem<void>(e.toDouble())).toList()])`
 
-The BarItem and BubbleItem didn't exactly used to draw bar or bubble. They were just setting the item min and max height. It was confusing since you could use `BubbleChart` and `BarItem`. So now we just force using the `ChartItem(max, {min, value})`.
+The BarItem and BubbleItem didn't exactly used to draw bar or bubble. They were just setting the item min and max height. It was confusing since you could use `BubbleChart` with `BarItem`. So now we just force using the `ChartItem(max, {min, value})`.
 
 
 
