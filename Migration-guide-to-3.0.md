@@ -24,14 +24,17 @@ Instead of automatically assigning `BarItemOptions`, now this important paramete
 To make it more consistent we also changed data to also be the required named parameter.
 
 
-### Data: BarItem and BubbleItem deprecated
+***
 
-- Deprecated: BarItem, BubbleItem: `ChartData([[3,4,5,3,5].map((e) => BarValue<void>(e.toDouble())).toList()])`
-- Use: ChartItem:`ChartData([[3,4,5,3,5].map((e) => ChartItem<void>(e.toDouble())).toList()])`
+### Data: BarValue and BubbleValue deprecated
 
-The BarItem and BubbleItem didn't exactly used to draw bar or bubble. They were just setting the item min and max height. It was confusing since you could use `BubbleChart` with `BarItem`. So now we just force using the `ChartItem(max, {min, value})`.
+- Deprecated: BarValue, BubbleValue: `ChartData([[3,4,5,3,5].map((e) => BarValue<void>(e.toDouble())).toList()])`
+- Use: ChartItem: `ChartData([[3,4,5,3,5].map((e) => ChartItem<void>(e.toDouble())).toList()])`
+
+The BarValue and BubbleValue were not used to draw exactly bar or bubble. They were just setting the item min and max height. It was confusing since you could use `BubbleChart` with `BarItem`. So now we just force using the `ChartItem(max, {min, value})`.
 
 
+***
 
 ### Data: `multiItemStack` renamed and moved to StackStrategy
 
@@ -40,6 +43,7 @@ The BarItem and BubbleItem didn't exactly used to draw bar or bubble. They were 
 The `multiItemStack` was property of `ItemOptions` but now it's moved to strategy. Reason is that behaviour is very connected with the strategy and with this we can prevent cases where specific options don't make sense. We also renamed it to `stackMultipleValues`.
 
 
+***
 
 ### Options: Complete overhaul
 
@@ -64,6 +68,7 @@ But, what if you wanted to change e.g. gradient, radius or any other propery? Th
 The biggest "new" here is the introduction of WidgetItemOptions which works with a same builder, but you can return any kind of Widget.
 
 
+***
 
 ### Decorations: Massive deprecations
 
