@@ -2,6 +2,27 @@ Welcome to migration guide for 3.0
 
 This is a major update for the package, and these are the changes:
 
+### ChartState: `data` and `itemOptions` are now required named parameters
+
+- Before:
+```dart
+   ChartState(
+     _yourData,
+   );
+```
+
+- Now:
+```dart
+   ChartState(
+     data: _yourData,
+     itemOptions: BarItemOptions(),
+   );
+```
+
+Instead of automatically assigning `BarItemOptions`, now this important parameter will be required for you to enter. You can enter either `BarItemOptions`, `BubbleItemOptions` or `WidgetItemOptions`.
+
+To make it more consistent we also changed data to also be the required named parameter.
+
 
 ### Data: BarItem and BubbleItem deprecated
 
